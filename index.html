@@ -99,8 +99,7 @@
       color: #304b91;
       margin-top: 12px;
     }
-
-    /* 비밀번호 화면 */
+    
     #loginScreen {
       max-width: 570px;
       min-height: 420px;
@@ -132,7 +131,6 @@
       min-height: 20px;
     }
 
-    /* 힌트 */
     #hintArea {
       margin-top: 18px;
     }
@@ -150,7 +148,6 @@
       color: #304b91;
     }
 
-    /* 재입력 화면 경고 */
     #warningText {
       position: fixed;
       bottom: 14px;
@@ -162,7 +159,6 @@
       display: none;
     }
 
-    /* 공포 연출 후 안내 */
     #finalNotice {
       display: none;
       margin-top: 25px;
@@ -174,7 +170,6 @@
       color: #666;
     }
 
-    /* 이스터에그 */
     #secretMessage {
       position: fixed;
       bottom: 12px;
@@ -191,7 +186,6 @@
       opacity: 0.45;
     }
 
-    /* 공포 화면 */
     #horrorScreen {
       display: none;
       position: fixed;
@@ -201,7 +195,6 @@
       overflow: hidden;
     }
 
-    /* 순서대로 나타나는 문장 줄 */
     .horrorRow {
       position: absolute;
       left: 0;
@@ -228,7 +221,6 @@
       flex-shrink: 0;
     }
 
-    /* 마지막 혼란 단계 */
     .chaosText {
       position: absolute;
       color: #ff1717;
@@ -289,7 +281,6 @@
     }
 
 
-    /* 암호 보관함 */
     #secretVault {
       margin-top: 30px;
       padding-top: 20px;
@@ -368,7 +359,6 @@
 
 <body>
 
-  <!-- 비밀번호 화면 -->
   <div id="loginScreen">
     <h2>W924</h2>
     <p class="subtitle">PRIVATE ACCESS</p>
@@ -396,10 +386,8 @@
     </div>
   </div>
 
-  <!-- 오른쪽 아래 경고 -->
   <div id="warningText">입력하면 안 돼</div>
 
-  <!-- 메인 화면 -->
   <div class="container" id="mainApp" hidden>
     <h1>
       W<span onclick="secretClick('9')">9</span><span onclick="secretClick('2')">2</span><span onclick="secretClick('4')">4</span>
@@ -424,7 +412,6 @@
 
     <p id="status"></p>
 
-    <!-- 암호 보관함 -->
     <div id="secretVault">
       <p class="section-title">암호 보관함</p>
       <p class="subtitle">제목을 누르면 암호문을 확인할 수 있습니다.</p>
@@ -432,14 +419,12 @@
     </div>
   </div>
 
-  <!-- 공포 연출 화면 -->
   <div id="horrorScreen">
     <div id="horrorTitle">안 된다고 했잖아.</div>
     <div id="horrorRows"></div>
     <div id="chaosTexts"></div>
   </div>
 
-  <!-- 이스터에그 -->
   <div id="secretMessage">
     이스터에그!<br>
     이원호는 아직 민채를 좋아합니다.<br>
@@ -448,8 +433,6 @@
 
   <script>
 
-    // 암호 보관함에 표시할 항목을 여기에 추가하세요.
-    // title에는 목록에 표시할 제목, code에는 실제 암호문을 입력합니다.
     const secretCodes = [
       { title: "내가 유일하게 외운 암호", code: "BFBC C4C4" },
       { title: "처음 만든 암호", code: "BFBC C4C4 C75C B018 A0C0 AFD8 BA9C CC6C" },
@@ -470,7 +453,6 @@
       
       
 
-    // 암호 보관함 그리기
     function renderSecretCodes() {
       const list = document.getElementById("secretCodeList");
       list.innerHTML = "";
@@ -534,12 +516,10 @@
       });
     }
 
-    // 비밀번호 상태
     let hintUsed = false;
     let confirmationMode = false;
     let horrorStarted = false;
 
-    // 비밀번호 확인
     function checkPassword() {
       if (horrorStarted) return;
 
@@ -547,13 +527,11 @@
       const password = input.value.trim().toUpperCase();
       const loginStatus = document.getElementById("loginStatus");
 
-      // 진짜 비밀번호
       if (password === "BFBC C4C4") {
         enterSite();
         return;
       }
 
-      // 가짜 비밀번호 첫 번째 입력
       if (password === "1234" && hintUsed && !confirmationMode) {
         confirmationMode = true;
 
@@ -565,7 +543,6 @@
         return;
       }
 
-      // 가짜 비밀번호 두 번째 입력
       if (password === "1234" && confirmationMode) {
         startHorror();
         return;
@@ -575,7 +552,6 @@
       document.getElementById("hintArea").hidden = false;
     }
 
-    // 힌트 표시
     function showHint() {
       hintUsed = true;
 
@@ -584,7 +560,6 @@
       document.getElementById("hintButton").disabled = true;
     }
 
-    // 정상 입장
     function enterSite() {
       document.getElementById("loginScreen").hidden = true;
       document.getElementById("warningText").style.display = "none";
@@ -592,7 +567,6 @@
       renderSecretCodes();
     }
 
-    // 문장 생성
     function createHorrorText(parent, className) {
       const text = document.createElement("div");
       text.className = className;
@@ -601,7 +575,6 @@
       return text;
     }
 
-    // 공포 연출 시작
     function startHorror() {
       horrorStarted = true;
 
@@ -625,7 +598,6 @@
       }, 650);
     }
 
-    // 1개 → 2개 → 3개 순서로 증가하는 단계
     function runOrderedHorror() {
       const horrorRows = document.getElementById("horrorRows");
       const horrorTitle = document.getElementById("horrorTitle");
@@ -636,7 +608,6 @@
       function addRow() {
         const y = 12 + rowNumber * rowHeight;
 
-        // 화면 아래에 도달하면 혼란 단계 시작
         if (y + rowHeight > window.innerHeight - 12) {
           runChaosHorror();
           return;
@@ -645,14 +616,12 @@
         const row = document.createElement("div");
         row.className = "horrorRow";
 
-        // 줄마다 왼쪽 또는 중앙 정렬
         if (rowNumber % 2 === 1) {
           row.classList.add("center");
         }
 
         row.style.top = y + "px";
 
-        // 1개, 2개, 3개... 점점 증가
         const count = rowNumber + 1;
 
         for (let i = 0; i < count; i++) {
@@ -662,7 +631,6 @@
         horrorRows.appendChild(row);
         rowNumber++;
 
-        // 점점 빠르게 나타나도록 간격 감소
         const delay = Math.max(65, 520 - rowNumber * 28);
 
         setTimeout(addRow, delay);
@@ -671,7 +639,6 @@
       addRow();
     }
 
-    // 화면이 가득 찬 뒤 불규칙하게 흔들리는 단계
     function runChaosHorror() {
       const horrorRows = document.getElementById("horrorRows");
       const chaosTexts = document.getElementById("chaosTexts");
@@ -679,7 +646,6 @@
 
       horrorTitle.style.display = "block";
 
-      // 기존 줄은 남겨두고 불규칙한 문장 추가
       for (let i = 0; i < 45; i++) {
         const text = createHorrorText(chaosTexts, "chaosText");
 
@@ -691,13 +657,11 @@
         text.style.animationDelay = Math.random() * 0.3 + "s";
       }
 
-      // 잠시 뒤 원래 화면으로 복귀
       setTimeout(() => {
         finishHorror();
       }, 2800);
     }
 
-    // 공포 연출 종료
     function finishHorror() {
       document.getElementById("horrorScreen").style.display = "none";
       document.getElementById("horrorRows").innerHTML = "";
@@ -719,7 +683,6 @@
       horrorStarted = false;
     }
 
-    // W924 암호화
     function encryptW924(text) {
       const result = [];
 
@@ -746,7 +709,6 @@
       return result.join(" ");
     }
 
-    // W924 복호화
     function decryptW924(text) {
       const result = [];
       const tokens = text.trim().split(/\s+/);
@@ -767,7 +729,6 @@
       return result.join("");
     }
 
-    // 결과 표시
     function showResult(action) {
       const input = document.getElementById("input").value;
       const output = document.getElementById("output");
@@ -803,7 +764,6 @@
       showResult("decrypt");
     }
 
-    // 결과 복사
     async function copyResult() {
       const output = document.getElementById("output").textContent;
       const status = document.getElementById("status");
@@ -827,7 +787,6 @@
       }
     }
 
-    // 이스터에그: 9번 → 2번 → 4번
     let secretStep = 0;
     let clickCount = 0;
 
